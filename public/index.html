@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumShield BioDefense OS - Live System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="quantum-header">
+            <div class="logo-container">
+                <i class="fas fa-atom quantum-icon"></i>
+                <h1>QuantumShield</h1>
+            </div>
+            <p class="subtitle">BioDefense OS - Live Cybersecurity Ecosystem</p>
+            <div class="security-badge">
+                <span id="security-status">🔒 CONNECTING TO SERVER</span>
+            </div>
+            <div class="connection-status" id="connection-status">
+                <i class="fas fa-circle" id="connection-indicator"></i>
+                <span id="connection-text">Establishing secure connection...</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Live System Status -->
+            <div class="card system-status-card">
+                <div class="card-header">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Live System Status</h3>
+                </div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <label>Server Connection:</label>
+                        <span id="server-status" class="status-value">CONNECTING</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Quantum Encryption:</label>
+                        <span id="quantum-status" class="status-value">INITIALIZING</span>
+                    </div>
+                    <div class="status-item">
+                        <label>AI Engine:</label>
+                        <span id="ai-status" class="status-value">LOADING</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Swarm Network:</label>
+                        <span id="swarm-status" class="status-value">CONNECTING</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Status Card -->
+            <div class="card security-status-card">
+                <div class="card-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security Dashboard</h3>
+                </div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <label>Threat Level:</label>
+                        <span id="threat-level" class="status-value">SCANNING</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Protected Apps:</label>
+                        <span id="protected-apps" class="status-value">--</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Active Micro-VMs:</label>
+                        <span id="micro-vms" class="status-value">--</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Threats Blocked:</label>
+                        <span id="threats-blocked" class="status-value">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authentication Section -->
+            <div class="card auth-card">
+                <div class="card-header">
+                    <i class="fas fa-fingerprint"></i>
+                    <h3>Quantum-Biological Authentication</h3>
+                </div>
+                <div class="auth-content">
+                    <p class="auth-description">
+                        Multi-factor biometric verification using 200+ biological markers
+                    </p>
+                    <div class="biometric-display">
+                        <div class="biometric-scanner" id="biometric-scanner">
+                            <div class="scanner-circle">
+                                <i class="fas fa-fingerprint scanner-icon"></i>
+                            </div>
+                            <div class="scanner-waves"></div>
+                        </div>
+                    </div>
+                    <button id="authenticate-btn" class="btn btn-primary">
+                        <i class="fas fa-unlock"></i>
+                        START AUTHENTICATION
+                    </button>
+                    <div id="auth-progress" class="progress-container" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="auth-progress-fill"></div>
+                        </div>
+                        <span class="progress-text" id="auth-progress-text">Connecting to biometric sensors...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Operations -->
+            <div class="card operations-card">
+                <div class="card-header">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Security Operations</h3>
+                </div>
+                <div class="operations-grid">
+                    <div class="operation-item">
+                        <button id="threat-scan-btn" class="btn btn-secondary" disabled>
+                            <i class="fas fa-search"></i>
+                            AI Predictive Scan
+                        </button>
+                        <div id="scan-progress" class="scan-progress" style="display: none;">
+                            <div class="scan-bar">
+                                <div class="scan-fill" id="scan-fill"></div>
+                            </div>
+                            <div class="scan-details" id="scan-details">Initializing scan engine...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="operation-item">
+                        <button id="sandbox-btn" class="btn btn-tertiary" disabled>
+                            <i class="fas fa-cube"></i>
+                            Sandbox Status
+                        </button>
+                    </div>
+                    
+                    <div class="operation-item">
+                        <button id="recovery-btn" class="btn btn-tertiary" disabled>
+                            <i class="fas fa-history"></i>
+                            Time Machine
+                        </button>
+                    </div>
+                    
+                    <div class="operation-item">
+                        <button id="swarm-btn" class="btn btn-tertiary" disabled>
+                            <i class="fas fa-network-wired"></i>
+                            Swarm Network
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Time Monitoring -->
+            <div class="card monitoring-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Real-Time Monitoring</h3>
+                </div>
+                <div class="monitoring-content">
+                    <div class="metric-grid">
+                        <div class="metric-item">
+                            <div class="metric-value" id="cpu-usage">--</div>
+                            <div class="metric-label">CPU Overhead</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value" id="memory-usage">--</div>
+                            <div class="metric-label">Memory Usage</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value" id="threats-blocked-metric">--</div>
+                            <div class="metric-label">Threats Blocked</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value" id="uptime">--</div>
+                            <div class="metric-label">System Uptime</div>
+                        </div>
+                    </div>
+                    <div class="activity-log" id="activity-log">
+                        <div class="log-entry">🔗 Connecting to QuantumShield backend...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Threat Feed -->
+            <div class="card threat-feed-card">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Live Threat Intelligence</h3>
+                </div>
+                <div class="threat-feed-content">
+                    <div id="threat-feed" class="threat-feed">
+                        <div class="threat-item">🔄 Loading threat intelligence feed...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div id="sandbox-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cube"></i> Live Hypervisor Sandbox Status</h3>
+                    <span class="close" id="close-sandbox">&times;</span>
+                </div>
+                <div class="modal-body" id="sandbox-modal-body">
+                    <div class="loading">Loading sandbox data from server...</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="recovery-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-history"></i> Live Time Machine Recovery</h3>
+                    <span class="close" id="close-recovery">&times;</span>
+                </div>
+                <div class="modal-body" id="recovery-modal-body">
+                    <div class="loading">Loading recovery snapshots from server...</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="swarm-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-network-wired"></i> Live Swarm Intelligence Network</h3>
+                    <span class="close" id="close-swarm">&times;</span>
+                </div>
+                <div class="modal-body" id="swarm-modal-body">
+                    <div class="loading">Loading swarm network data from server...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
